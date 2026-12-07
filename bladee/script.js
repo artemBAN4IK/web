@@ -1,10 +1,22 @@
 import { Editor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
+import { getNotes, createNote, deleteNote } from './db.js'
+
+const NOTES_KEY = 'notes'
+const notes = await initDB()
+let currentNote = notes[0]
+let deletingNote = false
 
 const editor = new Editor({
     element: document.querySelector('#editor-content'),
     extensions: [StarterKit],
-    content: '<p>Hello World!</p>',
+    content: '',
+    onUpdate: () => {
+        if (currentNote) {
+            currentNote.description = editor.getJSON()
+            localStorage.setItem(NOTES_KEY, JSON.stringify(notes))
+        }
+    }
 })
 
 const iconHide = document.getElementById('hide')
@@ -13,6 +25,7 @@ const createBtn = document.getElementById('create-btn')
 const modal = document.getElementById('shadow')
 const btnSave = document.getElementById('btn-save')
 const btnClose = document.getElementById('btn-close')
+const btnDelete = document.getElementById('btn-delete')
 
 iconHide.addEventListener('click', () => {
     app.classList.toggle('app_navbar-hidden')
@@ -62,28 +75,69 @@ btnClose.addEventListener('click', () => {
     modal.classList.remove('shadow_active')
 })
 
-btnSave.addEventListener('click', () => {
-    const titleInput = document.getElementById('note-title')
-    const descriptionInput = document.getElementById('note-description')
+btnSave.addEventListener('click', async (e) => {
+    e.preventDefault()
+    const formTitle = document.getElementById('note-title')
+    const formDescription = document.getElementById('note-description')
+    const note = {
+        title: formTitle.value || 'Новая заметка',
+        description: {
+            content: [{
+                type: 'paragraph',
+                content: formDescription.value ? [{
+                    text: formDescription.value,
+                    type: 'text'
+                }] : []
+            }],
+            type: 'doc'
+        },
+        date: '2026-10-26'
+    }
+    try {
+        const res = await createNote(note)
+        if (res.status === false) {
+            console.log('Что то не так при сохранении')
+            return
+        }
+        notes.unshift(res.data)
+        currentNote = res.data
+    } catch (e) {
+        console.log(e)
+        return
+    }
+    formTitle.value = ''
+    formDescription.value = ''
+    modal.classList.remove('shadow_active')
+    localStorage.setItem(NOTES_KEY, JSON.stringify(notes))
+    renderNavbar()
+})
 
-    if (titleInput.value.trim() === '') {
+btnDelete.addEventListener('click', async () => {
+    const note = currentNote
+    if (!note || deletingNote || !window.confirm('Удалить эту заметку?')) {
         return
     }
 
-    const note = {
-        title: titleInput.value,
-        description: descriptionInput.value,
-        date: new Date().toISOString().slice(0, 10)
+    deletingNote = true
+    btnDelete.disabled = true
+    try {
+        await deleteNote(note.id)
+    } catch (e) {
+        console.log(e)
+        window.alert('Не удалось удалить заметку')
+        return
+    } finally {
+        deletingNote = false
+        btnDelete.disabled = !currentNote
     }
 
-    notes.push(note)
-    currentNote = note
-
-    titleInput.value = ''
-    descriptionInput.value = ''
-    modal.classList.remove('shadow_active')
-
+    const index = notes.indexOf(note)
+    notes.splice(index, 1)
+    if (currentNote === note) {
+        currentNote = notes[index] ?? notes[index - 1]
+    }
     renderNavbar()
+    localStorage.setItem(NOTES_KEY, JSON.stringify(notes))
 })
 
 const days = [
@@ -96,31 +150,20 @@ const days = [
     'Сб'
 ]
 
-const notes = [
-    {
-        title: 'Поход в магазин',
-        description: 'Купить что-то, и еще что-то и еще чтото и что то еще',
-        date: '2026-10-13'
-    },
-    {
-        title: 'Выбрать билеты на самолет',
-        description: 'Будем использовать авиасейлс',
-        date: '2026-11-13'
-    },
-    {
-        title: 'Домофон подруги',
-        description: '103',
-        date: '2026-12-13'
+async function initDB() {
+    try {
+        return await getNotes()
+    } catch (e) {
+        console.log(e)
+        return []
     }
-]
-
-let currentNote = notes[1]
+}
 
 function getNoteHTML(note) {
     const rootElement = document.createElement('div')
     rootElement.classList.add('navbar__month-note')
 
-    const dateObj = new Date(note.date)
+    const dateObj = new Date(note.date.length === 10 ? `${note.date}T00:00:00` : note.date)
 
     const dateElement = document.createElement('div')
     dateElement.classList.add('navbar__month-note-date')
@@ -135,7 +178,7 @@ function getNoteHTML(note) {
 
     const fullDate = document.createElement('div')
     fullDate.classList.add('navbar__month-note-day')
-    fullDate.innerHTML = note.date
+    fullDate.textContent = dateObj.toLocaleDateString('ru-RU')
 
     dateElement.appendChild(num)
     dateElement.appendChild(day)
@@ -144,11 +187,12 @@ function getNoteHTML(note) {
     const descElement = document.createElement('div')
     descElement.classList.add('navbar__month-note-description')
 
-    const title = document.createElement('div')
-    title.innerHTML = `<b>${note.title}...</b>`
+    const title = document.createElement('b')
+    title.textContent = `${note.title}...`
 
     const description = document.createElement('div')
-    description.innerHTML = `${note.description.slice(0, 50)}...`
+    const text = note.description?.content?.[0]?.content?.map(({ text }) => text).join('')
+    description.textContent = text ? `${text.slice(0, 50)}...` : ''
 
     descElement.appendChild(title)
     descElement.appendChild(description)
@@ -162,7 +206,9 @@ function getNoteHTML(note) {
 const navbarElement = document.getElementById('navbar')
 
 function renderEditor() {
-    editor.commands.setContent(`<h1>${currentNote.title}</h1><p>${currentNote.description}</p>`)
+    btnDelete.disabled = !currentNote || deletingNote
+    const description = currentNote?.description
+    editor.commands.setContent(description?.type === 'doc' ? description : '', { emitUpdate: false })
 }
 
 function renderNavbar() {

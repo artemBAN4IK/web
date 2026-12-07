@@ -107,6 +107,7 @@
     font-size: 9px;
     margin-top: 2px;
     color: #666;
+    white-space: nowrap;
 }
 
 .navbar__month-note-description {
@@ -161,6 +162,16 @@
     background: purple;
     border-color: purple;
     color: white;
+}
+
+.editor__delete {
+    margin-left: auto;
+    color: #a12626;
+}
+
+.editor__delete:disabled {
+    opacity: 0.5;
+    cursor: default;
 }
 
 .editor__content {

@@ -6,4 +6,4 @@ CREATE TABLE notes (
     description JSONB,
     date DATE NOT NULL,
     created_at DATE DEFAULT now()
-)
+);
