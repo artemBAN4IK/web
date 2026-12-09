@@ -27,16 +27,18 @@
         </section>
         <section class="editor">
             <div class="editor__tools">
-                <button data-tiptap-button="bold">Bold</button>
-                <button data-tiptap-button="italic">Italic</button>
-                <button data-tiptap-button="strike">Strike</button>
-                <button data-tiptap-button="code">Code</button>
-                <button data-tiptap-button="h1">H1</button>
-                <button data-tiptap-button="h2">H2</button>
-                <button data-tiptap-button="bulletList">Bullet List</button>
-                <button data-tiptap-button="orderedList">Ordered List</button>
-                <button data-tiptap-button="blockquote">Blockquote</button>
-                <button data-tiptap-button="codeBlock">Code Block</button>
+                <div class="editor__formatting" role="group" aria-label="Форматирование">
+                    <button data-tiptap-button="bold">Bold</button>
+                    <button data-tiptap-button="italic">Italic</button>
+                    <button data-tiptap-button="strike">Strike</button>
+                    <button data-tiptap-button="code">Code</button>
+                    <button data-tiptap-button="h1">H1</button>
+                    <button data-tiptap-button="h2">H2</button>
+                    <button data-tiptap-button="bulletList">Bullet List</button>
+                    <button data-tiptap-button="orderedList">Ordered List</button>
+                    <button data-tiptap-button="blockquote">Blockquote</button>
+                    <button data-tiptap-button="codeBlock">Code Block</button>
+                </div>
                 <button class="editor__delete" id="btn-delete" type="button" disabled>Удалить заметку</button>
             </div>
             <div class="editor__content" id="editor-content"></div>
