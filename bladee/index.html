@@ -47,12 +47,18 @@
 
     <div class="shadow" id="shadow">
         <div class="modal">
-            <h2 class="modal__title">Новая заметка</h2>
+            <div class="modal__header">
+                <h2 class="modal__title">Новая заметка</h2>
+                <button id="btn-close" type="button" aria-label="Закрыть">
+                    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
             <input class="modal__input" id="note-title" type="text" placeholder="Заголовок">
             <textarea class="modal__input modal__textarea" id="note-description" placeholder="Текст заметки"></textarea>
             <div class="modal__buttons">
                 <button id="btn-save">Сохранить</button>
-                <button id="btn-close">Закрыть</button>
             </div>
         </div>
     </div>

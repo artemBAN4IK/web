@@ -300,6 +300,12 @@
     background: white;
 }
 
+.modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
 .modal__input {
     padding: 8px 10px;
     border: 1px solid #bbb;
@@ -315,8 +321,7 @@
 
 .modal__buttons {
     display: flex;
-    justify-content: flex-end;
-    gap: 10px;
+    justify-content: center;
 }
 
 .modal__buttons button {
@@ -329,6 +334,18 @@
 }
 
 #btn-close {
-    background: #ccc;
-    color: black;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: purple;
+    cursor: pointer;
+}
+
+#btn-close:hover,
+#btn-close:focus-visible {
+    background: #f1e9f4;
 }
