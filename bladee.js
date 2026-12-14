@@ -13,7 +13,7 @@ frontend
 $env:Path = "$HOME\OneDrive\Рабочий стол\node\node-v24.21.0-win-x64;" + $env:Path
 Set-Location "$HOME\OneDrive\Рабочий стол\3152235253\frontend" -ErrorAction Stop
 npm.cmd install
-npm.cmd run dev
+npm.cmd run dev -- --host 127.0.0.1
 
 backend
 $env:Path = "$HOME\Desktop\notes\node-v24.21.0-win-x64;" + $env:Path
@@ -29,4 +29,4 @@ Set-Location "$HOME\Desktop\notes\bladee\frontend" -ErrorAction Stop
 node -v
 npm.cmd -v
 npm.cmd install
-npm.cmd run dev
+npm.cmd run dev -- --host 127.0.0.1
