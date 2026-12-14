@@ -7,3 +7,5 @@ CREATE TABLE notes (
     date DATE NOT NULL,
     created_at DATE DEFAULT now()
 );
+
+ALTER TABLE notes ADD COLUMN IF NOT EXISTS created_time TIME;

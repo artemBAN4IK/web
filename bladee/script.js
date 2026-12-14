@@ -79,6 +79,7 @@ btnSave.addEventListener('click', async (e) => {
     e.preventDefault()
     const formTitle = document.getElementById('note-title')
     const formDescription = document.getElementById('note-description')
+    const now = new Date()
     const note = {
         title: formTitle.value || 'Новая заметка',
         description: {
@@ -91,7 +92,8 @@ btnSave.addEventListener('click', async (e) => {
             }],
             type: 'doc'
         },
-        date: '2026-10-26'
+        date: now.toLocaleDateString('sv-SE'),
+        created_time: now.toTimeString().slice(0, 8)
     }
     try {
         const res = await createNote(note)
@@ -174,7 +176,10 @@ function getNoteHTML(note) {
 
     const day = document.createElement('div')
     day.classList.add('navbar__month-note-day')
-    day.innerHTML = days[dateObj.getDay()]
+    day.textContent = days[dateObj.getDay()]
+    if (note.created_time) {
+        day.textContent += ' ' + note.created_time.slice(0, 5)
+    }
 
     const fullDate = document.createElement('div')
     fullDate.classList.add('navbar__month-note-day')

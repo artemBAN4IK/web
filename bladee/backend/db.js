@@ -22,8 +22,8 @@ export async function createNote(note) {
     const client = await pool.connect();
     try {
         const { rows } = await client.query(
-            'INSERT INTO notes VALUES (DEFAULT, $1, $2, $3) RETURNING *',
-            [note.title, note.description, note.date]
+            'INSERT INTO notes (title, description, date, created_time) VALUES ($1, $2, $3, $4) RETURNING *',
+            [note.title, note.description, note.date, note.created_time]
         )
         return {
             status: true,
