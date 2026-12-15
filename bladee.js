@@ -20,6 +20,7 @@ $env:Path = "$HOME\Desktop\notes\node-v24.21.0-win-x64;" + $env:Path
 Set-Location "$HOME\Desktop\notes\backend" -ErrorAction Stop
 node -v
 npm.cmd -v
+npm.cmd install --registry=https://registry.npmmirror.com
 npm.cmd install
 node main.js
 
