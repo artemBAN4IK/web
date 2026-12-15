@@ -17,7 +17,7 @@ npm.cmd run dev -- --host 127.0.0.1
 
 backend
 $env:Path = "$HOME\Desktop\notes\node-v24.21.0-win-x64;" + $env:Path
-Set-Location "$HOME\Desktop\notes\bladee\backend" -ErrorAction Stop
+Set-Location "$HOME\Desktop\notes\backend" -ErrorAction Stop
 node -v
 npm.cmd -v
 npm.cmd install
@@ -25,7 +25,7 @@ node main.js
 
 frontend
 $env:Path = "$HOME\Desktop\notes\node-v24.21.0-win-x64;" + $env:Path
-Set-Location "$HOME\Desktop\notes\bladee\frontend" -ErrorAction Stop
+Set-Location "$HOME\Desktop\notes\frontend" -ErrorAction Stop
 node -v
 npm.cmd -v
 npm.cmd install
